@@ -10,14 +10,38 @@ export function createApp(questionLoader) {
   app.get('/api/leaderboard', async (req, res, next) => {
     try {
       res.json(
-        await Game.find({ status: { $ne: 'playing' } })
-          .sort({ prize: -1, createdAt: 1 })
-          .limit(10)
-          .select('player prize status -_id')
-          .lean(),
+        await Game.aggregate([
+          { $match: { status: { $ne: 'playing' } } },
+          { $sort: { prize: -1, createdAt: 1, _id: 1 } },
+          {
+            $group: {
+              _id: { $toLower: { $trim: { input: '$player' } } },
+              player: { $first: '$player' },
+              prize: { $first: '$prize' },
+              status: { $first: '$status' },
+              createdAt: { $first: '$createdAt' },
+            },
+          },
+          { $sort: { prize: -1, createdAt: 1, _id: 1 } },
+          { $limit: 10 },
+          { $project: { _id: 0, player: 1, prize: 1, status: 1 } },
+        ]),
       );
     } catch (e) {
       next(e);
+    }
+  });
+  app.post('/api/database/clear', async (req, res, next) => {
+    if (req.body.confirmation !== 'CLEAR ALL GAMES') {
+      return res
+        .status(400)
+        .json({ error: 'Database clear confirmation is required.' });
+    }
+    try {
+      const result = await Game.deleteMany({});
+      res.json({ deletedCount: result.deletedCount });
+    } catch (error) {
+      next(error);
     }
   });
   const browserFiles = {

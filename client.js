@@ -126,13 +126,33 @@ async function scores() {
       $('scores').append(li);
     });
     $('score-note').textContent = rows.length
-      ? 'Completed games saved in MongoDB.'
+      ? 'Highest score per player. Names are case-insensitive.'
       : 'No legends yet. Be the first.';
   } catch {
     $('score-note').textContent =
       'Leaderboard unavailable. Check the database connection.';
   }
 }
+$('clear-database').onclick = () => {
+  if (
+    !window.confirm(
+      'Clear all saved games and leaderboard scores for everyone? This cannot be undone.',
+    )
+  )
+    return;
+  run(async () => {
+    await request('database/clear', { confirmation: 'CLEAR ALL GAMES' });
+    saveId(null);
+    game = null;
+    $('lobby').hidden = false;
+    $('game').hidden = true;
+    $('result').hidden = true;
+    $('resume').hidden = true;
+    ladder();
+    await scores();
+    $('notice').textContent = 'All saved games and scores have been cleared.';
+  });
+};
 $('start-form').onsubmit = (e) => {
   e.preventDefault();
   run(async () => {

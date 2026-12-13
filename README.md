@@ -12,4 +12,6 @@
 
 **Contact Email:** [raghavak@terpmail.umd.edu](mailto:raghavak@terpmail.umd.edu)
 
-**Deployed App Link:**
+**Deployed App Link:** [https://three35final-g761.onrender.com/](https://three35final-g761.onrender.com/)
+
+**GitHub Repository:** [https://github.com/RaghavaK42/335Final](https://github.com/RaghavaK42/335Final)
