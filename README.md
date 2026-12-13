@@ -1,12 +1,12 @@
 # Budget Millionaire
 
-**Submitted by:** Raghava Kalidindi (119810798)
+**Submitted by:** Raghava Kalidindi (raghavak)
 
-**Group Members:** Raghava Kalidindi (119810798)
+**Group Members:** Raghava Kalidindi (raghavak)
 
 **App Description:** A multiple-choice trivia game where players answer questions to climb a prize ladder, use a 50:50 lifeline, and save their scores to a leaderboard using MongoDB.
 
-**YouTube Video Link:** [https://youtu.be/ead4phAXBVs](https://youtu.be/ead4phAXBVs)
+**YouTube Video Link:** [https://youtu.be/gYDf7DUlJ5E](https://youtu.be/gYDf7DUlJ5E)
 
 **APIs:** [Open Trivia Database](https://opentdb.com/) — [API documentation](https://opentdb.com/api_config.php)
 
@@ -15,4 +15,6 @@
 **Deployed App Link:** [https://three35final-g761.onrender.com/](https://three35final-g761.onrender.com/)
 
 **GitHub Repository:** [https://github.com/RaghavaK42/335Final](https://github.com/RaghavaK42/335Final)
+
+
 
