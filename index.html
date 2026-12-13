@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Who Among Those Assembled Here Possesses the Ambition, the Audacity, and
+      the Moderately Adequate General Knowledge Required to Become Insufferably
+      Wealthy?
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="client.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span class="station">BM-TV / CHANNEL 03</span>
+      <span>THE PRIZES ARE ENTIRELY FAKE</span>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="logo">
+          <h1>
+            Who Among Those Assembled Here Possesses the Ambition, the Audacity,
+            and the Moderately Adequate General Knowledge Required to Become
+            Insufferably Wealthy?
+          </h1>
+        </div>
+        <section id="lobby" class="panel">
+          <h2>Your seat is ready.</h2>
+          <form id="start-form">
+            <label for="player">Contestant name</label>
+            <div class="entry">
+              <input
+                id="player"
+                name="player"
+                maxlength="30"
+                required
+                placeholder="e.g. Alice"
+                autocomplete="nickname"
+              />
+              <button type="submit">LET'S PLAY</button>
+            </div>
+          </form>
+          <p class="rules">
+            One 50:50 per game. Walk away anytime. Reach question 5 or 10 to
+            secure $1,000 or $32,000. A wrong answer ends your run.
+          </p>
+          <button id="resume" class="secondary" hidden>
+            RESUME SAVED GAME
+          </button>
+        </section>
+        <section id="game" hidden>
+          <div class="toolbar">
+            <span id="contestant"></span>
+            <div>
+              <button id="fifty" class="secondary">50:50</button>
+              <button id="walk" class="secondary">WALK AWAY</button>
+            </div>
+          </div>
+          <div class="question panel">
+            <p id="category" class="eyebrow"></p>
+            <h2 id="question"></h2>
+            <div id="answers"></div>
+          </div>
+          <div class="bank">
+            YOUR BANK
+            <strong id="bank">$0</strong>
+            <span>NO ACTUAL MONEY WILL CHANGE HANDS.</span>
+          </div>
+        </section>
+        <section id="result" class="panel" hidden>
+          <p class="eyebrow">THAT'S A WRAP</p>
+          <h2 id="result-title"></h2>
+          <p id="result-copy"></p>
+          <button id="again">PLAY AGAIN</button>
+        </section>
+        <p id="notice" role="status" aria-live="polite"></p>
+      </section>
+      <aside>
+        <section class="ladder-panel">
+          <h2>THE BIG LADDER</h2>
+          <ol id="ladder" reversed></ol>
+          <p>◆ GUARANTEED CHECKPOINT</p>
+        </section>
+        <section class="leaderboard">
+          <h2>LOCAL LEGENDS</h2>
+          <ol id="scores"></ol>
+          <p id="score-note">Loading saved scores…</p>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      Questions:
+      <a href="https://opentdb.com/" target="_blank" rel="noreferrer">
+        Open Trivia DB
+      </a>
+      ·
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </footer>
+  </body>
+</html>
